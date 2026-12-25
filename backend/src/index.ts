@@ -8,7 +8,7 @@ dotenv.config();
 
 import { webhookRouter } from './routes/webhooks';
 import { employeeRouter } from './routes/employees';
-import { integrationRouter } from './routes/integrations';
+import { integrationRouter, googleOAuthRouter } from './routes/integrations';
 import { auditRouter } from './routes/audit';
 import { organizationRouter } from './routes/organizations';
 import { clerkAuth, requireOrgContext } from './middleware/auth';
@@ -43,6 +43,9 @@ app.use(clerkAuth);
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Google OAuth browser redirects (no Clerk Bearer header on redirect/callback)
+app.use('/api/integrations/google', googleOAuthRouter);
 
 // API Routes — all protected by requireOrgContext which validates the JWT
 // and attaches req.orgId from the Clerk user's organization

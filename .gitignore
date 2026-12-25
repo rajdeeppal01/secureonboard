@@ -8,3 +8,5 @@ dist/
 .next/
 .turbo/
 prisma/dev.db
+.vercel
+.env*

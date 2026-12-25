@@ -6,7 +6,8 @@ import {
   CheckCircle2, XCircle, ArrowRight, Activity,
   TrendingUp, Lock, RefreshCw
 } from "lucide-react";
-import { api, type AuditStats, type OffboardingEvent } from "@/lib/api";
+import { type AuditStats, type OffboardingEvent } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
 
 // ── Color maps ─────────────────────────────────────────────────────────────
 const colorMap: Record<string, string> = {
@@ -93,6 +94,7 @@ function durationLabel(event: OffboardingEvent) {
 
 // ── Main Dashboard Page ────────────────────────────────────────────────────
 export default function DashboardPage() {
+  const api = useApi();
   const [stats, setStats] = useState<AuditStats | null>(null);
   const [events, setEvents] = useState<OffboardingEvent[]>([]);
   const [loading, setLoading] = useState(true);

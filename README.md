@@ -34,11 +34,11 @@ Full audit trail generated (SOC 2 / ISO 27001 ready)
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS |
 | Backend | Node.js, Express, TypeScript |
 | Database | PostgreSQL + Prisma ORM |
-| Automation | n8n (self-hosted) |
-| Auth | NextAuth.js |
+| Automation | Native SaaS integrations (Google, Slack, GitHub) |
+| Auth | Clerk |
 
 ---
 

@@ -72,7 +72,7 @@ export default function AuditPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [csvUrl, setCsvUrl] = useState<string>("#");
+  const [exporting, setExporting] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -85,15 +85,31 @@ export default function AuditPage() {
       });
       setEvents(data.events);
       setTotal(data.total);
-      
-      const url = await api.exportAuditCsvUrl();
-      setCsvUrl(url);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Failed to load audit log");
     } finally {
       setLoading(false);
     }
   }, [page, statusFilter]);
+
+  const handleExportCsv = async () => {
+    setExporting(true);
+    try {
+      const blob = await api.exportAuditCsv();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "secureonboard-audit.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Failed to export CSV");
+    } finally {
+      setExporting(false);
+    }
+  };
 
   useEffect(() => { load(); }, [load]);
 
@@ -117,14 +133,14 @@ export default function AuditPage() {
             {total} offboarding events — SOC 2 / ISO 27001 ready
           </p>
         </div>
-        <a
-          href={csvUrl}
-          download="secureonboard-audit.csv"
-          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all"
+        <button
+          onClick={handleExportCsv}
+          disabled={exporting}
+          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all"
         >
           <Download className="w-4 h-4" />
-          Export CSV
-        </a>
+          {exporting ? "Exporting..." : "Export CSV"}
+        </button>
       </div>
 
       {error && (

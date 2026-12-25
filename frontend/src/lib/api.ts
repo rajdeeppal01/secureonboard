@@ -101,6 +101,19 @@ export function makeApi(token: string | null) {
 
     exportAuditCsvUrl: () => `${BASE}/api/audit/export?format=csv`,
 
+    exportAuditCsv: async () => {
+      const res = await fetch(`${BASE}/api/audit/export?format=csv`, {
+        headers: {
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+        },
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: res.statusText }));
+        throw new Error(err.error || 'Export failed');
+      }
+      return res.blob();
+    },
+
     // Employees
     getEmployees: () =>
       r<Employee[]>('/api/employees'),

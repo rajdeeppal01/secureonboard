@@ -45,8 +45,10 @@ integrationRouter.post('/:id/test', async (req: Request, res: Response) => {
 
 import { getGoogleAuthUrl, getGoogleOAuthClient } from '../lib/integrations/google';
 
+export const googleOAuthRouter = Router();
+
 // GET /api/integrations/google/auth
-integrationRouter.get('/google/auth', (req: Request, res: Response) => {
+googleOAuthRouter.get('/auth', (req: Request, res: Response) => {
   const { orgId } = req.query;
   if (!orgId) return res.status(400).send('orgId is required');
   const url = getGoogleAuthUrl(orgId as string);
@@ -54,7 +56,7 @@ integrationRouter.get('/google/auth', (req: Request, res: Response) => {
 });
 
 // GET /api/integrations/google/callback
-integrationRouter.get('/google/callback', async (req: Request, res: Response) => {
+googleOAuthRouter.get('/callback', async (req: Request, res: Response) => {
   const { code, state: orgId } = req.query;
   if (!code || !orgId) return res.status(400).send('Missing code or state (orgId)');
   

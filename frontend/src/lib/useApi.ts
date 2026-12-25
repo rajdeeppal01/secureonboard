@@ -22,8 +22,9 @@ export function useApi() {
       triggerOffboard: async (email: string) => makeApi(await getToken()).triggerOffboard(email),
       health: async () => makeApi(await getToken()).health(),
       
-      // For CSV export URL, we just return the URL, but it can't easily do Authorization header in an <a> tag.
-      // We'll pass the token as a query param for the export endpoint.
+      // Authenticated CSV export using Bearer token
+      exportAuditCsv: async () => makeApi(await getToken()).exportAuditCsv(),
+
       exportAuditCsvUrl: async () => {
         const token = await getToken();
         return `${makeApi(token).exportAuditCsvUrl()}&token=${token}`;
