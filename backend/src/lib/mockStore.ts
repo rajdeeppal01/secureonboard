@@ -143,6 +143,14 @@ export const store = {
     return store.org.id === id ? store.org : null;
   },
 
+  getOrgByClerkUserId(_clerkUserId: string) {
+    return store.org;
+  },
+
+  createOrgForUser(_clerkUserId: string) {
+    return store.org;
+  },
+
   getEmployees(orgId: string) {
     return store.employees
       .filter((e) => e.organizationId === orgId)

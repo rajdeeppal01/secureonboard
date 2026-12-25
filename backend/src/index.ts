@@ -36,13 +36,13 @@ app.use(cors({
 app.use(morgan('dev'));
 app.use(express.json());
 
-// Clerk auth — validates JWT on every request
-app.use(clerkAuth);
-
-// Health check
+// Health check (unauthenticated)
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Clerk auth — validates JWT on every request
+app.use(clerkAuth);
 
 // Google OAuth browser redirects (no Clerk Bearer header on redirect/callback)
 app.use('/api/integrations/google', googleOAuthRouter);
